@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Moon, Sun, FilePlus2, Sparkles, ArrowDown, CloudOff, Check } from 'lucide-react';
+import { Moon, Sun, FilePlus2, ArrowDown, CloudOff, Check } from 'lucide-react';
 import { useBill } from './hooks/useBill';
 import { useTheme } from './hooks/useTheme';
 import { useToast } from './hooks/useToast';
@@ -40,10 +40,6 @@ export default function App() {
     api.reset();
     notify('Started a new bill', { action: { label: 'Undo', onClick: api.undo } });
   };
-  const sample = () => {
-    api.loadSample();
-    notify('Loaded sample dinner', { action: { label: 'Undo', onClick: api.undo } });
-  };
 
   return (
     <div className="min-h-screen bg-[#fbfcfb] text-ink-900 transition-colors duration-300 dark:bg-ink-950 dark:text-ink-50">
@@ -58,9 +54,6 @@ export default function App() {
             {saved === 'saved' ? 'Saved' : 'Not saved'}
           </span>
           <div className="ml-auto flex items-center gap-1">
-            <Button size="sm" variant="ghost" icon={<Sparkles className="h-4 w-4" />} onClick={sample}>
-              <span className="hidden sm:inline">Sample</span>
-            </Button>
             <Button size="sm" variant="ghost" icon={<FilePlus2 className="h-4 w-4" />} onClick={newBill}>
               <span className="hidden sm:inline">New bill</span>
             </Button>
@@ -82,12 +75,12 @@ export default function App() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
           <div className="space-y-5">
             <BillDetails bill={bill} result={result} api={api} />
-            <PeopleSection bill={bill} result={result} api={api} onLoadSample={sample} />
+            <PeopleSection bill={bill} result={result} api={api} />
             <SplitSection bill={bill} result={result} api={api} />
             <ItemsSection bill={bill} result={result} api={api} />
           </div>
           <aside className="space-y-5 lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-100px)] lg:overflow-y-auto lg:pb-2 lg:[scrollbar-width:thin]">
-            <SummaryCard bill={bill} result={result} onLoadSample={sample} />
+            <SummaryCard bill={bill} result={result} />
             <SettlementCard bill={bill} result={result} api={api} />
             <BreakdownCard bill={bill} result={result} />
             <SharePanel bill={bill} result={result} />

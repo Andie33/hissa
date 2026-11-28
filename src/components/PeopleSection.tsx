@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Users, UserPlus, X, Sparkles } from 'lucide-react';
+import { Users, UserPlus, X } from 'lucide-react';
 import type { Bill } from '../lib/types';
 import type { BillResult } from '../lib/calc';
 import type { BillApi } from '../hooks/useBill';
@@ -9,18 +9,7 @@ import { Avatar, Button, Card, CardHeader, FieldError, IconButton, TextInput } f
 
 const MAX_PEOPLE = 30;
 
-export function PeopleSection({
-  bill,
-  result,
-  api,
-  onLoadSample,
-}: {
-  bill: Bill;
-  result: BillResult;
-  api: BillApi;
-  onLoadSample: () => void;
-}) {
-  const isEmptyBill = bill.people.length === 0 && bill.items.length === 0;
+export function PeopleSection({ bill, result, api }: { bill: Bill; result: BillResult; api: BillApi }) {
   const [name, setName] = useState('');
   const [error, setError] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -121,11 +110,6 @@ export function PeopleSection({
       ) : (
         <div className="mt-4 rounded-2xl border border-dashed border-ink-200 px-4 py-6 text-center dark:border-ink-700">
           <p className="text-sm text-ink-500 dark:text-ink-400">No one here yet. Add everyone who’s sharing the bill.</p>
-          {isEmptyBill && (
-            <Button size="sm" variant="ghost" className="mt-2 text-brand-700 dark:text-brand-400" icon={<Sparkles className="h-4 w-4" />} onClick={onLoadSample}>
-              Or try a sample bill
-            </Button>
-          )}
         </div>
       )}
     </Card>

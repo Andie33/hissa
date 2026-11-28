@@ -7,9 +7,9 @@ import { formatMoney, toInputString } from '../lib/money';
 import { Card, CardHeader, FieldError, Label, Segmented, Select, TextInput } from './ui';
 
 const CHARGES: { key: ChargeKey; label: string; hint: string; placeholder: string }[] = [
-  { key: 'tax', label: 'Tax', hint: 'GST / sales tax', placeholder: '16' },
-  { key: 'service', label: 'Service charge', hint: 'Optional', placeholder: '5' },
-  { key: 'discount', label: 'Discount', hint: 'Card or promo', placeholder: '500' },
+  { key: 'tax', label: 'Tax', hint: 'GST / sales tax', placeholder: '0' },
+  { key: 'service', label: 'Service charge', hint: 'Optional', placeholder: '0' },
+  { key: 'discount', label: 'Discount', hint: 'Card or promo', placeholder: '0' },
 ];
 
 export function BillDetails({ bill, result, api }: { bill: Bill; result: BillResult; api: BillApi }) {
@@ -25,7 +25,7 @@ export function BillDetails({ bill, result, api }: { bill: Bill; result: BillRes
           <Label htmlFor="restaurant">Restaurant name</Label>
           <TextInput
             id="restaurant"
-            placeholder="e.g. Saffron & Smoke"
+            placeholder="Restaurant name"
             value={bill.restaurantName}
             maxLength={80}
             onChange={(e) => api.setRestaurant(e.target.value)}

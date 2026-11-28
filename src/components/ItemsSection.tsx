@@ -138,7 +138,7 @@ function AddItemForm({ bill, currency, api }: { bill: Bill; currency: Currency; 
           <Label htmlFor="new-item-name">Item</Label>
           <TextInput
             id="new-item-name"
-            placeholder="e.g. Chicken Karahi"
+            placeholder="Item name"
             value={name}
             maxLength={60}
             error={errors.name}

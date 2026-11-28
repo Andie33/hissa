@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Bill, Charge, ChargeMode, Item, SplitMode } from '../lib/types';
-import { blankBill, sampleBill } from '../lib/sample';
+import { blankBill } from '../lib/defaults';
 import { uid } from '../lib/id';
 
 const STORAGE_KEY = 'hissa:bill:v1';
@@ -20,12 +20,18 @@ function isBill(x: unknown): x is Bill {
   );
 }
 
+/** Earlier versions pre-filled a demo dinner; never show it to anyone again. */
+function isOldDemoBill(b: Bill): boolean {
+  const demoIds = new Set(['p-ayesha', 'p-bilal', 'p-hamza', 'p-sana', 'i-karahi', 'i-seekh', 'i-naan', 'i-daal']);
+  return b.people.some((p) => demoIds.has(p.id)) || b.items.some((i) => demoIds.has(i.id));
+}
+
 function load(): Bill {
   try {
     const raw = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem('tabsy:bill:v1') ?? localStorage.getItem(LEGACY_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (isBill(parsed)) return { ...blankBill(), ...parsed };
+      if (isBill(parsed) && !isOldDemoBill(parsed)) return { ...blankBill(), ...parsed };
     }
   } catch {
     /* storage unavailable or corrupted: start fresh */
@@ -135,7 +141,6 @@ export function useBill() {
     setPaidBy: (paidById: string | null) => update((b) => ({ ...b, paidById })),
 
     reset: () => update(() => blankBill(), true),
-    loadSample: () => update(() => sampleBill(), true),
     undo: () => {
       const prev = undoRef.current;
       if (prev) {
