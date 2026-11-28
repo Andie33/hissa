@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { BadgeCheck, ChevronDown, AlertTriangle, ArrowRight, Wallet, PieChart } from 'lucide-react';
+import { BadgeCheck, ChevronDown, AlertTriangle, ArrowRight, Wallet, PieChart, Sparkles } from 'lucide-react';
 import type { Bill } from '../lib/types';
 import type { BillResult, PersonResult } from '../lib/calc';
 import type { BillApi } from '../hooks/useBill';
 import { formatMoney, formatPercent } from '../lib/money';
 import { chargeLabel } from '../lib/summary';
-import { Avatar, Banner, Card, CardHeader, Label, Select, cx } from './ui';
+import { Avatar, Banner, Button, Card, CardHeader, Label, Select, cx } from './ui';
 
 function Line({ label, value, strong, muted, negative }: { label: string; value: string; strong?: boolean; muted?: boolean; negative?: boolean }) {
   return (
@@ -23,10 +23,11 @@ function Line({ label, value, strong, muted, negative }: { label: string; value:
   );
 }
 
-export function SummaryCard({ bill, result }: { bill: Bill; result: BillResult }) {
+export function SummaryCard({ bill, result, onLoadSample }: { bill: Bill; result: BillResult; onLoadSample: () => void }) {
+  const fresh = bill.people.length === 0 && bill.items.length === 0 && !bill.receiptTotal.trim();
   const c = result.currency;
   const m = (v: number) => formatMoney(v, c);
-  const errors = result.issues.filter((i) => i.level === 'error');
+  const errors = fresh ? [] : result.issues.filter((i) => i.level === 'error');
   const warnings = result.issues.filter((i) => i.level === 'warning');
   return (
     <Card id="results" className="overflow-hidden !p-0">
@@ -70,6 +71,23 @@ export function SummaryCard({ bill, result }: { bill: Bill; result: BillResult }
             {result.balanced
               ? `Verified: everyone’s shares add up to ${m(result.sumOfShares)} exactly`
               : `Shares add up to ${m(result.sumOfShares)}, not ${m(result.total)}`}
+          </div>
+        )}
+        {fresh && (
+          <div className="space-y-3 py-1">
+            <ol className="space-y-2 text-sm text-ink-600 dark:text-ink-300">
+              {['Add the people at the table', 'Add what everyone ordered', 'Enter tax, service and any discount'].map((step, i) => (
+                <li key={step} className="flex items-center gap-2.5">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-semibold text-brand-700 dark:bg-brand-950 dark:text-brand-300">
+                    {i + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <Button size="sm" variant="secondary" className="w-full" icon={<Sparkles className="h-4 w-4" />} onClick={onLoadSample}>
+              Try a sample bill
+            </Button>
           </div>
         )}
         {errors.map((e, i) => (

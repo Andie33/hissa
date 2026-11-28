@@ -82,12 +82,12 @@ export default function App() {
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
           <div className="space-y-5">
             <BillDetails bill={bill} result={result} api={api} />
-            <PeopleSection bill={bill} result={result} api={api} />
+            <PeopleSection bill={bill} result={result} api={api} onLoadSample={sample} />
             <SplitSection bill={bill} result={result} api={api} />
             <ItemsSection bill={bill} result={result} api={api} />
           </div>
           <aside className="space-y-5 lg:sticky lg:top-[84px] lg:max-h-[calc(100vh-100px)] lg:overflow-y-auto lg:pb-2 lg:[scrollbar-width:thin]">
-            <SummaryCard bill={bill} result={result} />
+            <SummaryCard bill={bill} result={result} onLoadSample={sample} />
             <SettlementCard bill={bill} result={result} api={api} />
             <BreakdownCard bill={bill} result={result} />
             <SharePanel bill={bill} result={result} />

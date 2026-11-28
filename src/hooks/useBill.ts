@@ -28,9 +28,9 @@ function load(): Bill {
       if (isBill(parsed)) return { ...blankBill(), ...parsed };
     }
   } catch {
-    /* storage unavailable or corrupted: fall through to sample */
+    /* storage unavailable or corrupted: start fresh */
   }
-  return sampleBill();
+  return blankBill();
 }
 
 export type ChargeKey = 'tax' | 'service' | 'discount';
