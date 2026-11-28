@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { Moon, Sun, FilePlus2, ArrowDown, CloudOff, Check } from 'lucide-react';
+import { Moon, Sun, Download, FilePlus2, ArrowDown, CloudOff, Check } from 'lucide-react';
 import { useBill } from './hooks/useBill';
 import { useTheme } from './hooks/useTheme';
+import { useInstall } from './hooks/useInstall';
 import { useToast } from './hooks/useToast';
 import { computeBill } from './lib/calc';
 import { formatMoney } from './lib/money';
@@ -33,6 +34,7 @@ function Logo() {
 export default function App() {
   const { bill, api, saved } = useBill();
   const { theme, toggle } = useTheme();
+  const { canInstall, install } = useInstall();
   const notify = useToast();
   const result = useMemo(() => computeBill(bill), [bill]);
 
@@ -54,6 +56,11 @@ export default function App() {
             {saved === 'saved' ? 'Saved' : 'Not saved'}
           </span>
           <div className="ml-auto flex items-center gap-1">
+            {canInstall && (
+              <Button size="sm" variant="primary" icon={<Download className="h-4 w-4" />} onClick={install}>
+                Install
+              </Button>
+            )}
             <Button size="sm" variant="ghost" icon={<FilePlus2 className="h-4 w-4" />} onClick={newBill}>
               <span className="hidden sm:inline">New bill</span>
             </Button>
