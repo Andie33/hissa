@@ -2,6 +2,8 @@
 
 Split restaurant bills accurately and fairly. Built with React, TypeScript, Tailwind CSS and Vite.
 
+**Live app:** https://hissa-gules.vercel.app — works in any browser and can be installed to your phone's home screen.
+
 ```bash
 npm install
 npm run dev      # http://localhost:5173
